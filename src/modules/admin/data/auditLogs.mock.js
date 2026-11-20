@@ -1,0 +1,45 @@
+export function loadAuditLogs() {
+  return Promise.resolve(
+    structuredClone([
+      {
+        id: 'AUD-10001',
+        actorName: 'Meera Iyer',
+        actorId: 'adm_super_001',
+        actorRole: 'SUPER_ADMIN',
+        action: 'PHARMACY_SUSPENDED',
+        category: 'PHARMACY_SUSPENSION',
+        targetEntity: 'Pharmacy',
+        targetId: 'pharm_coastal',
+        timestamp: '2026-10-28T12:00:00Z',
+        result: 'SUCCESS',
+        metadata: { reason: 'SLA review (mock)' },
+      },
+      {
+        id: 'AUD-10002',
+        actorName: 'Dev Patel',
+        actorId: 'adm_ops_001',
+        actorRole: 'OPERATIONS_ADMIN',
+        action: 'INVESTIGATION_FLAGGED',
+        category: 'RESERVATION_INVESTIGATION',
+        targetEntity: 'Reservation',
+        targetId: 'rsv_24050',
+        timestamp: '2026-10-30T10:00:00Z',
+        result: 'SUCCESS',
+        metadata: {},
+      },
+      {
+        id: 'AUD-10003',
+        actorName: 'Meera Iyer',
+        actorId: 'adm_super_001',
+        actorRole: 'SUPER_ADMIN',
+        action: 'MEDICINE_CREATED',
+        category: 'MEDICINE_CATALOGUE',
+        targetEntity: 'Medicine',
+        targetId: 'MED-1009',
+        timestamp: '2026-10-05T14:00:00Z',
+        result: 'SUCCESS',
+        metadata: {},
+      },
+    ]),
+  )
+}

@@ -1,0 +1,43 @@
+{
+  "name": "medireech-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "description": "MediReech pharmacy and super admin dashboards",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "test": "node --test src/modules/admin/utils/supportTicketQueries.test.js src/modules/pharmacy/utils/catalogueQueries.test.js src/modules/pharmacy/utils/inventoryQueries.test.js src/modules/pharmacy/utils/batchFefo.test.js src/modules/pharmacy/utils/batchPresentation.test.js src/modules/pharmacy/utils/stockMovementEngine.test.js src/modules/pharmacy/utils/stockMovementQueries.test.js"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.0",
+    "@reduxjs/toolkit": "^2.13.0",
+    "axios": "^1.21.0",
+    "lucide-react": "^1.66.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.91.0",
+    "react-redux": "^9.3.1",
+    "react-router-dom": "^7.18.5",
+    "recharts": "^3.10.1",
+    "sonner": "^2.0.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "globals": "^17.13.0",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.3.5"
+  }
+}
