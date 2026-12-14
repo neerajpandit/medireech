@@ -1,0 +1,26 @@
+/* MediReach brand system — medical blue + healthcare green, balanced with calm neutrals. */
+@theme {
+  --color-primary: #1268D5;
+  --color-primary-hover: #0D53AE;
+  --color-secondary: #159B62;
+  --color-mint: #EAF8F0;
+  --color-canvas: #F5F8FC;
+  --color-surface: #FFFFFF;
+  --color-ink: #142B52;
+  --color-muted: #64748B;
+  --color-line: #E1E9F2;
+  --color-success: #16834A;
+  --color-success-soft: #ECFDF3;
+  --color-pending: #B7791F;
+  --color-pending-soft: #FFFAEB;
+  --color-danger: #B42318;
+  --color-danger-soft: #FEF3F2;
+  --color-info: #1268D5;
+  --color-info-soft: #EFF6FF;
+  --color-neutral: #64748B;
+  --color-neutral-soft: #F1F5F9;
+
+  --font-sans: "Inter", "Segoe UI", "Avenir Next", ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: 0 1px 2px rgb(20 43 82 / 0.04), 0 8px 24px rgb(20 43 82 / 0.045);
+  --radius-card: 0.875rem;
+}
