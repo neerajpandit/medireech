@@ -1,6 +1,12 @@
+<<<<<<< HEAD
 # MediReech frontend
 
 Pharmacy and super admin dashboards for MediReech, a healthcare pharmacy inventory and medicine availability platform. This package is the React application. The API lives in the sibling `backend/` folder and is not part of this app.
+=======
+# MediReach frontend
+
+Pharmacy and super admin dashboards for MediReach, a healthcare pharmacy inventory and medicine availability platform. This package is the React application. The API lives in the sibling `backend/` folder and is not part of this app.
+>>>>>>> origin/feature/frontend-integration
 
 This phase is the frontend foundation: shared layout, design tokens, route protection, and the two overview pages. Other screens are placeholders. Business workflows and real authentication are not included.
 
@@ -138,6 +144,7 @@ Tokens live in `src/styles/theme.css` and are exposed as Tailwind utilities. Com
 
 | Token | Value | Utility examples |
 | --- | --- | --- |
+<<<<<<< HEAD
 | Primary | `#15803D` | `bg-primary`, `text-primary` |
 | Secondary | `#22C55E` | `bg-secondary` |
 | Light green | `#F0FDF4` | `bg-mint` |
@@ -145,9 +152,51 @@ Tokens live in `src/styles/theme.css` and are exposed as Tailwind utilities. Com
 | Surface | `#FFFFFF` | `bg-surface` |
 | Text | `#1F2937` | `text-ink` |
 | Border | `#E5E7EB` | `border-line` |
+=======
+| Primary teal | `#0F766E` | `bg-primary`, `text-primary` |
+| Secondary teal | `#14B8A6` | `bg-secondary` |
+| Soft mint | `#F0FDFA` | `bg-mint`, `bg-info-soft` |
+| App background | `#F7FAFA` | `bg-canvas` |
+| Surface | `#FFFFFF` | `bg-surface` |
+| Main text | `#172B2A` | `text-ink` |
+| Border | `#E2EBE9` | `border-line` |
+
+The MediReach identity uses a location-pin and medical-cross mark. Brand teal is used for primary actions, active navigation, links, focus states, and informational UI. Success, pending, danger, and neutral statuses retain their distinct semantic colours for clarity and accessibility.
+>>>>>>> origin/feature/frontend-integration
 
 Status colours are success (green), pending (amber), error (red), information (blue), and neutral (grey). Small status text uses a darker shade of the same hue so it stays readable on white.
 
 Spacing uses the Tailwind scale. Cards share `rounded-card`, `border-line`, `bg-surface`, and `shadow-card`.
 
 The desktop sidebar collapses. On smaller screens the same navigation list opens in a drawer. Dashboard content uses a single column on narrow screens and a responsive grid from the `sm` breakpoint upward.
+<<<<<<< HEAD
+=======
+
+
+## Pharmacy keyboard shortcuts
+
+MediReach pharmacy workspaces include a keyboard shortcut guide in the top navigation (also open it with `Ctrl + /` or `?`).
+
+### Navigation
+- `F1`: Sales bill
+- `F2`: Manual purchase bill
+- `F3`: Upload purchase bill
+- `F4`: Returns (not available in the current pharmacy routes)
+- `F5`: Payments (not available in the current pharmacy routes)
+- `F6`: Inventory / stock
+- `F7`: Stock movements / transactions
+- `F8`: Sales orders (not available in the current pharmacy routes)
+- `F9`: Purchase orders (not available in the current pharmacy routes)
+- `Ctrl + M`: Add medicine manually
+
+### Manual purchase entry
+- `Ctrl + A`: Add a medicine row and focus its medicine field
+- `Ctrl + D`: Remove the selected row after confirmation
+- `Ctrl + S`: Run the existing purchase validation and save workflow
+- `Alt + T`: Open stock movements
+- `Ctrl + I`: Open selected-row details
+- `F10`: Open and print a basic medicine identification label
+- `F12`: Open purchase invoice upload
+
+Returns, Payments, Sales Orders and Purchase Orders do not currently have dedicated pharmacy screens/routes. Their shortcuts display an explanatory message instead of navigating to an unrelated screen. The `F10` label currently prints medicine/batch identification details; a true scannable barcode requires a barcode value and barcode-generation integration.
+>>>>>>> origin/feature/frontend-integration

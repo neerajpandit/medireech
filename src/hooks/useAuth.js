@@ -7,3 +7,10 @@ export function useAuth() {
 export function useAuthStatus() {
   return useSelector((state) => state.auth.status)
 }
+<<<<<<< HEAD
+=======
+
+export function useAuthError() {
+  return useSelector((state) => state.auth.error)
+}
+>>>>>>> origin/feature/frontend-integration

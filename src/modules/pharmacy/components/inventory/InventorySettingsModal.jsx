@@ -1,15 +1,28 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect } from 'react'
+<<<<<<< HEAD
 import { useForm } from 'react-hook-form'
+=======
+import { Controller, useForm } from 'react-hook-form'
+>>>>>>> origin/feature/frontend-integration
 import { Button } from '../../../../components/ui/Button'
 import { Input } from '../../../../components/ui/Input'
 import { Modal } from '../../../../components/ui/Modal'
 import { Textarea } from '../../../../components/ui/Textarea'
+<<<<<<< HEAD
+=======
+import { DEFAULT_LOW_STOCK_THRESHOLD, getEffectiveLowStockThreshold } from '../../../../config/inventory'
+import { PreferredSupplierSelect } from '../suppliers/PreferredSupplierSelect'
+>>>>>>> origin/feature/frontend-integration
 import { pharmacyInventorySettingsSchema } from '../../utils/inventorySchemas'
 
 export function InventorySettingsModal({ open, medicine, onClose, onSave, canEdit = true, saveError }) {
   const {
     register,
+<<<<<<< HEAD
+=======
+    control,
+>>>>>>> origin/feature/frontend-integration
     handleSubmit,
     reset,
     setError,
@@ -27,7 +40,11 @@ export function InventorySettingsModal({ open, medicine, onClose, onSave, canEdi
   useEffect(() => {
     if (!medicine) return
     reset({
+<<<<<<< HEAD
       lowStockThreshold: medicine.lowStockThreshold ?? 0,
+=======
+      lowStockThreshold: medicine.lowStockThreshold ?? getEffectiveLowStockThreshold(medicine) ?? DEFAULT_LOW_STOCK_THRESHOLD,
+>>>>>>> origin/feature/frontend-integration
       pharmacySku: medicine.pharmacySku ?? '',
       notes: medicine.notes ?? '',
       preferredSupplierId: medicine.preferredSupplierId ?? '',
@@ -96,6 +113,21 @@ export function InventorySettingsModal({ open, medicine, onClose, onSave, canEdi
           disabled={!canEdit}
           {...register('lowStockThreshold')}
         />
+<<<<<<< HEAD
+=======
+        <Controller
+          name="preferredSupplierId"
+          control={control}
+          render={({ field }) => (
+            <PreferredSupplierSelect
+              value={field.value}
+              onChange={field.onChange}
+              disabled={!canEdit}
+              error={errors.preferredSupplierId?.message}
+            />
+          )}
+        />
+>>>>>>> origin/feature/frontend-integration
         <Textarea
           label="Internal notes"
           rows={4}

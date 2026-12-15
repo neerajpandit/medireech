@@ -2,13 +2,35 @@
 @import "./theme.css";
 
 @layer base {
+<<<<<<< HEAD
   html {
     color-scheme: light;
+=======
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: light;
+    width: 100%;
+    min-width: 320px;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+>>>>>>> origin/feature/frontend-integration
   }
 
   body {
     margin: 0;
+<<<<<<< HEAD
     min-height: 100vh;
+=======
+    width: 100%;
+    min-width: 320px;
+    min-height: 100vh;
+    overflow-x: clip;
+>>>>>>> origin/feature/frontend-integration
     background: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -17,15 +39,45 @@
   }
 
   #root {
+<<<<<<< HEAD
     min-height: 100vh;
+=======
+    width: 100%;
+    min-height: 100vh;
+    min-width: 0;
+    overflow-x: clip;
+>>>>>>> origin/feature/frontend-integration
   }
 
   button,
   input,
+<<<<<<< HEAD
   select {
     font: inherit;
   }
 
+=======
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    min-width: 0;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+>>>>>>> origin/feature/frontend-integration
   :focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
@@ -36,4 +88,16 @@
   textarea:focus-visible {
     outline: none;
   }
+<<<<<<< HEAD
+=======
+
+  :where(h1, h2, h3, h4, p, span, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+  }
+
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+>>>>>>> origin/feature/frontend-integration
 }

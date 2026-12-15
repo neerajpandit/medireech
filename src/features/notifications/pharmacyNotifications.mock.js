@@ -21,7 +21,11 @@ export function loadPharmacyNotifications() {
         unread: true,
         createdAt: '2026-03-31T08:15:00.000Z',
         href: routePaths.pharmacy.inventory,
+<<<<<<< HEAD
         detail: 'Review batches and place replenishment orders outside MediReech if needed.',
+=======
+        detail: 'Review batches and place replenishment orders outside MediReach if needed.',
+>>>>>>> origin/feature/frontend-integration
       },
       {
         id: 'phn_003',
@@ -46,7 +50,11 @@ export function loadPharmacyNotifications() {
       {
         id: 'phn_005',
         title: 'Verification status unchanged',
+<<<<<<< HEAD
         body: 'Your pharmacy remains verified and active on MediReech.',
+=======
+        body: 'Your pharmacy remains verified and active on MediReach.',
+>>>>>>> origin/feature/frontend-integration
         category: 'ACCOUNT',
         unread: false,
         createdAt: '2026-03-28T10:00:00.000Z',

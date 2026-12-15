@@ -10,11 +10,21 @@ import { useAuth } from '../../../hooks/useAuth'
 import { routePaths } from '../../../routes/routePaths'
 import { useMedicineCatalogue } from '../../admin/context/MedicineCatalogueProvider'
 import { medicineToInventoryCatalogueItem } from '../../admin/utils/medicineCatalogueAdapter'
+<<<<<<< HEAD
 import { BatchFormFields } from '../components/inventory/BatchFormFields'
 import { CatalogueSummaryCard } from '../components/catalogue/CatalogueSummaryCard'
 import { useInventory } from '../context/InventoryProvider'
 import { canManageBatches } from '../utils/batchPermissions'
 import { batchFieldsSchema } from '../utils/inventorySchemas'
+=======
+import { CatalogueSummaryCard } from '../components/catalogue/CatalogueSummaryCard'
+import { PurchaseLineFormFields } from '../components/inventory/PurchaseLineFormFields'
+import { PurchaseLineSummary } from '../components/inventory/PurchaseLineSummary'
+import { useInventory } from '../context/InventoryProvider'
+import { canManageBatches } from '../utils/batchPermissions'
+import { manualPurchaseLineSchema } from '../utils/inventorySchemas'
+import { GST_SUPPLY_TYPES } from '../utils/purchaseCalculations'
+>>>>>>> origin/feature/frontend-integration
 
 export function AddBatchPage() {
   const { medicineId } = useParams()
@@ -29,6 +39,7 @@ export function AddBatchPage() {
   const {
     register,
     handleSubmit,
+<<<<<<< HEAD
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(batchFieldsSchema),
@@ -43,6 +54,30 @@ export function AddBatchPage() {
       mrp: '',
       sellingPrice: '',
       taxRate: '',
+=======
+    watch,
+    setValue,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(manualPurchaseLineSchema),
+    defaultValues: {
+      invoiceNumber: '',
+      invoiceDate: '',
+      manufacturer: '',
+      hsn: '',
+      batchNumber: '',
+      manufacturingDate: '',
+      expiryDate: '',
+      receivedDate: '',
+      billedQuantity: '',
+      freeQuantity: 0,
+      purchaseRate: '',
+      discountPercent: '',
+      mrp: '',
+      sellingPrice: '',
+      gstPercent: '',
+      gstSupplyType: GST_SUPPLY_TYPES.INTRA_STATE,
+>>>>>>> origin/feature/frontend-integration
     },
   })
 
@@ -57,6 +92,14 @@ export function AddBatchPage() {
     ? medicineToInventoryCatalogueItem(catalogueMedicine, categories)
     : null
 
+<<<<<<< HEAD
+=======
+  useEffect(() => {
+    const manufacturer = catalogueView?.manufacturer ?? medicine?.manufacturer
+    if (manufacturer) setValue('manufacturer', manufacturer)
+  }, [catalogueView?.manufacturer, medicine?.manufacturer, setValue])
+
+>>>>>>> origin/feature/frontend-integration
   if (loadState.status === 'success' && !medicine) {
     return <Navigate to={routePaths.pharmacy.inventory} replace />
   }
@@ -87,7 +130,11 @@ export function AddBatchPage() {
     <div className="space-y-6">
       <PageHeader
         title="Add batch"
+<<<<<<< HEAD
         description="Register a new batch with received quantity and pricing."
+=======
+        description="Register stock using the same purchase line fields as add medicine and invoice entry."
+>>>>>>> origin/feature/frontend-integration
         actions={
           <Button variant="outline" to={routePaths.pharmacy.medicineDetails(medicine.id)}>
             Back to medicine
@@ -105,6 +152,7 @@ export function AddBatchPage() {
         </Card>
       )}
 
+<<<<<<< HEAD
       <Card title="Batch details">
         {!managePermission.ok ? (
           <p className="mb-4 rounded-lg bg-surface-muted px-3 py-2 text-sm text-muted">{managePermission.reason}</p>
@@ -114,17 +162,42 @@ export function AddBatchPage() {
           <p className="text-sm text-muted">
             Initial quantity is recorded as received stock. Further changes use stock adjustment until goods receiving
             is implemented.
+=======
+      <Card title="Purchase line">
+        {!managePermission.ok ? (
+          <p className="mb-4 rounded-lg bg-surface-muted px-3 py-2 text-sm text-muted">{managePermission.reason}</p>
+        ) : null}
+        <form className="space-y-6" onSubmit={onSubmit}>
+          <PurchaseLineFormFields
+            register={register}
+            errors={errors}
+            packSize={catalogueView?.packSize}
+            manufacturerDefault={catalogueView?.manufacturer ?? medicine.manufacturer}
+          />
+          <PurchaseLineSummary watch={watch} />
+          <p className="text-sm text-muted">
+            Stock is posted to inventory immediately. Goods receiving from uploaded invoices will use the same line
+            layout in a later release.
+>>>>>>> origin/feature/frontend-integration
           </p>
           <div className="flex justify-end gap-2">
             <Button variant="outline" to={routePaths.pharmacy.medicineDetails(medicine.id)}>
               Cancel
             </Button>
             <Button type="submit" loading={isSubmitting} disabled={!managePermission.ok}>
+<<<<<<< HEAD
               Save batch (mock)
+=======
+              Save batch
+>>>>>>> origin/feature/frontend-integration
             </Button>
           </div>
         </form>
       </Card>
     </div>
   )
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> origin/feature/frontend-integration

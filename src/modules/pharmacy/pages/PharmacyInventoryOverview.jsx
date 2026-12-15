@@ -147,10 +147,17 @@ export function PharmacyInventoryOverview() {
     setPage(1)
   }
 
+<<<<<<< HEAD
   const handleSaveSettings = (values) => {
     if (!settingsMedicine) return
     setSettingsError('')
     const result = updateInventorySettings(settingsMedicine.id, values, user)
+=======
+  const handleSaveSettings = async (values) => {
+    if (!settingsMedicine) return
+    setSettingsError('')
+    const result = await updateInventorySettings(settingsMedicine.id, values, user)
+>>>>>>> origin/feature/frontend-integration
     if (!result.ok) {
       setSettingsError(result.error)
       return

@@ -7,15 +7,33 @@ export const routePaths = {
     root: '/pharmacy',
     dashboard: '/pharmacy/dashboard',
     reservations: '/pharmacy/reservations',
+<<<<<<< HEAD
     inventory: '/pharmacy/inventory',
     inventoryMovements: '/pharmacy/inventory/movements',
     inventoryAdd: '/pharmacy/inventory/add',
+=======
+    counterSale: '/pharmacy/counter-sale',
+    saleHistory: '/pharmacy/sale-history',
+    inventory: '/pharmacy/inventory',
+    inventoryMovements: '/pharmacy/inventory/movements',
+    inventoryAdd: '/pharmacy/inventory/add',
+    inventoryAddManual: '/pharmacy/inventory/add/manual',
+    inventoryAddUpload: '/pharmacy/inventory/add/upload',
+>>>>>>> origin/feature/frontend-integration
     medicineDetails: (medicineId) => `/pharmacy/inventory/${medicineId}`,
     addBatch: (medicineId) => `/pharmacy/inventory/${medicineId}/batches/add`,
     editBatch: (medicineId, batchId) => `/pharmacy/inventory/${medicineId}/batches/${batchId}/edit`,
     catalogue: '/pharmacy/catalogue',
     profile: '/pharmacy/profile',
     staff: '/pharmacy/staff',
+<<<<<<< HEAD
+=======
+    suppliers: '/pharmacy/suppliers',
+    supplierNew: '/pharmacy/suppliers/new',
+    supplierDetail: (supplierId) => `/pharmacy/suppliers/${supplierId}`,
+    supplierEdit: (supplierId) => `/pharmacy/suppliers/${supplierId}/edit`,
+    supplierPurchases: '/pharmacy/suppliers/purchases',
+>>>>>>> origin/feature/frontend-integration
     reports: '/pharmacy/reports',
     notifications: '/pharmacy/notifications',
     settings: '/pharmacy/settings',

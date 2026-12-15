@@ -2,9 +2,25 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { authApi } from '../../services/authApi'
 import { mapAuthUser, toLoginPayload } from './mapUser'
 
+<<<<<<< HEAD
 export const restoreSession = createAsyncThunk('auth/restoreSession', async () => {
   const user = await authApi.me()
   return mapAuthUser(user)
+=======
+export const restoreSession = createAsyncThunk('auth/restoreSession', async (_, { rejectWithValue }) => {
+  try {
+    const user = await authApi.me()
+    return mapAuthUser(user)
+  } catch (error) {
+    if (error?.status === 401) {
+      return rejectWithValue({ reason: 'unauthenticated' })
+    }
+    if (!error?.response) {
+      return rejectWithValue({ reason: 'network', message: error.message })
+    }
+    return rejectWithValue({ reason: 'unknown', message: error.message })
+  }
+>>>>>>> origin/feature/frontend-integration
 })
 
 export const login = createAsyncThunk('auth/login', async ({ identifier, password }, { rejectWithValue }) => {
@@ -48,9 +64,22 @@ const authSlice = createSlice({
         state.user = action.payload
         state.status = action.payload ? 'authenticated' : 'unauthenticated'
       })
+<<<<<<< HEAD
       .addCase(restoreSession.rejected, (state) => {
         state.user = null
         state.status = 'unauthenticated'
+=======
+      .addCase(restoreSession.rejected, (state, action) => {
+        const reason = action.payload?.reason
+        if (reason === 'unauthenticated' || reason === 'unknown' || action.payload == null) {
+          state.user = null
+          state.status = 'unauthenticated'
+          return
+        }
+        state.user = null
+        state.status = 'error'
+        state.error = action.payload?.message ?? 'Unable to restore session.'
+>>>>>>> origin/feature/frontend-integration
       })
       .addCase(login.pending, (state) => {
         state.error = null

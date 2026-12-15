@@ -2,9 +2,17 @@ import { useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 import { filterNavigation } from '../../utils/navigation'
+<<<<<<< HEAD
 import { MobileSidebar } from './MobileSidebar'
 import { Sidebar } from './Sidebar'
 import { TopNavbar } from './TopNavbar'
+=======
+import { PharmacyBottomNav } from '../../modules/pharmacy/components/layout/PharmacyBottomNav'
+import { MobileSidebar } from './MobileSidebar'
+import { Sidebar } from './Sidebar'
+import { TopNavbar } from './TopNavbar'
+import { cn } from '../../utils/cn'
+>>>>>>> origin/feature/frontend-integration
 
 const COLLAPSE_KEY = 'medireech.sidebarCollapsed'
 
@@ -21,6 +29,10 @@ export function DashboardLayout({ navigation, area }) {
   const [collapsed, setCollapsed] = useState(readCollapsed)
   const [mobileOpen, setMobileOpen] = useState(false)
   const items = filterNavigation(navigation, user?.role)
+<<<<<<< HEAD
+=======
+  const isPharmacy = area === 'Pharmacy'
+>>>>>>> origin/feature/frontend-integration
 
   const toggleCollapsed = () => {
     setCollapsed((current) => {
@@ -49,10 +61,25 @@ export function DashboardLayout({ navigation, area }) {
           collapsed={collapsed}
           onSidebarToggle={toggleCollapsed}
           onMenuClick={() => setMobileOpen(true)}
+<<<<<<< HEAD
         />
         <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
           <Outlet />
         </main>
+=======
+          area={area}
+        />
+        <main
+          id="main-content"
+          className={cn(
+            'mx-auto w-full min-w-0 max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8',
+            isPharmacy && 'max-lg:pb-[calc(4.25rem+env(safe-area-inset-bottom))]',
+          )}
+        >
+          <Outlet />
+        </main>
+        {isPharmacy ? <PharmacyBottomNav navigationSections={items} /> : null}
+>>>>>>> origin/feature/frontend-integration
       </div>
     </div>
   )

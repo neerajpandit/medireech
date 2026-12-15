@@ -7,7 +7,11 @@ export function NotFound({ embedded = false }) {
     <div className="rounded-card border border-line bg-surface shadow-card">
       <EmptyState
         title="Page not found"
+<<<<<<< HEAD
         description="That address is not part of MediReech."
+=======
+        description="That address is not part of MediReach."
+>>>>>>> origin/feature/frontend-integration
         action={<Button to={routePaths.login}>Back to start</Button>}
       />
     </div>

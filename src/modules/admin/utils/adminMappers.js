@@ -461,7 +461,11 @@ export function mapPharmacyOwnerFromApi(owner) {
 
 export const DEFAULT_PLATFORM_SETTINGS = {
   general: {
+<<<<<<< HEAD
     platformName: 'MediReech',
+=======
+    platformName: 'MediReach',
+>>>>>>> origin/feature/frontend-integration
     supportEmail: 'support@medireech.example',
     supportPhone: '+91 1800-000-000',
     defaultCountry: 'India',
@@ -502,7 +506,11 @@ export const DEFAULT_PLATFORM_SETTINGS = {
   },
   maintenance: {
     maintenanceMode: false,
+<<<<<<< HEAD
     maintenanceMessage: 'MediReech is undergoing scheduled maintenance.',
+=======
+    maintenanceMessage: 'MediReach is undergoing scheduled maintenance.',
+>>>>>>> origin/feature/frontend-integration
     featureFlags: {
       customerApp: true,
       pharmacyPortal: true,

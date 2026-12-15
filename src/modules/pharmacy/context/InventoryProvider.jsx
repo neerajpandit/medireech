@@ -6,7 +6,18 @@ import { canEditInventorySettings } from '../utils/inventoryPermissions'
 import { pharmacyInventorySettingsSchema } from '../utils/inventorySchemas'
 import { findPharmacySkuDuplicate } from '../utils/inventorySearchHelpers'
 import { canRecordStockMovement } from '../utils/stockMovementPermissions'
+<<<<<<< HEAD
 import { flattenInventoryList, mapStockMovementFromApi, toInventoryBatchPayload, toStockAdjustmentPayload } from '../utils/pharmacyMappers'
+=======
+import {
+  flattenInventoryList,
+  mapStockMovementFromApi,
+  toInventoryBatchPayload,
+  toPharmacyLocalMedicineApi,
+  toInventorySettingsPayload,
+  toStockAdjustmentPayload,
+} from '../utils/pharmacyMappers'
+>>>>>>> origin/feature/frontend-integration
 
 const InventoryContext = createContext(null)
 
@@ -19,6 +30,7 @@ export function InventoryProvider({ children }) {
   const [medicines, setMedicines] = useState([])
   const [batches, setBatches] = useState([])
   const [movements, setMovements] = useState([])
+<<<<<<< HEAD
   const [settingsById, setSettingsById] = useState({})
 
   const applyInventoryRows = useCallback((inventoryRows, movementRows, currentSettings = settingsById) => {
@@ -32,6 +44,15 @@ export function InventoryProvider({ children }) {
     setBatches(flattened.batches)
     setMovements(movementRows.map(mapStockMovementFromApi).filter(Boolean))
   }, [settingsById])
+=======
+
+  const applyInventoryRows = useCallback((inventoryRows, movementRows) => {
+    const flattened = flattenInventoryList(inventoryRows)
+    setMedicines(flattened.medicines)
+    setBatches(flattened.batches)
+    setMovements(movementRows.map(mapStockMovementFromApi).filter(Boolean))
+  }, [])
+>>>>>>> origin/feature/frontend-integration
 
   const loadFromApi = useCallback(async () => {
     const [inventoryResult, movementResult] = await Promise.all([
@@ -101,6 +122,7 @@ export function InventoryProvider({ children }) {
   )
 
   const addMedicineWithBatch = useCallback(
+<<<<<<< HEAD
     async ({ medicine, batch, lowStockThreshold, pharmacySku, notes, preferredSupplierId }, actor) => {
       const permission = canManageBatches(actor)
       if (!permission.ok) return { ok: false, error: permission.reason }
@@ -123,6 +145,42 @@ export function InventoryProvider({ children }) {
         await loadFromApi()
         toast.success('Medicine added to inventory', { description: medicine.name })
         return { ok: true, medicineId: inventoryId }
+=======
+    async (
+      { medicine, localMedicine, batch, lowStockThreshold, pharmacySku, notes, preferredSupplierId },
+      actor,
+    ) => {
+      const permission = canManageBatches(actor)
+      if (!permission.ok) return { ok: false, error: permission.reason }
+
+      const settingsPayload = canEditInventorySettings(actor).ok
+        ? toInventorySettingsPayload({ lowStockThreshold, pharmacySku, notes, preferredSupplierId })
+        : undefined
+
+      try {
+        const payload = {
+          batch: toInventoryBatchPayload(batch),
+          ...(settingsPayload ? { settings: settingsPayload } : {}),
+        }
+
+        if (localMedicine) {
+          payload.medicine = toPharmacyLocalMedicineApi(localMedicine)
+        } else {
+          payload.medicineId = medicine.catalogueId || medicine.id
+        }
+
+        const result = await pharmacyApi.createInventory(payload)
+        const inventoryId = String(result.inventory.id)
+        const createdBatch = result.inventory.batches?.at(-1)
+        await loadFromApi()
+        toast.success('Medicine added to inventory', { description: medicine.name })
+        return {
+          ok: true,
+          medicineId: inventoryId,
+          inventoryId,
+          batchId: createdBatch?.id ? String(createdBatch.id) : null,
+        }
+>>>>>>> origin/feature/frontend-integration
       } catch (error) {
         toast.error(error.message ?? 'Unable to add medicine')
         return { ok: false, error: error.message }
@@ -144,10 +202,22 @@ export function InventoryProvider({ children }) {
           medicineId: medicine.catalogueId,
           batch: toInventoryBatchPayload(batchInput),
         })
+<<<<<<< HEAD
         const created = result.inventory.batches?.at(-1)
         await loadFromApi()
         toast.success('Batch added', { description: batchInput.batchNumber })
         return { ok: true, batchId: created?.id ? String(created.id) : null }
+=======
+        const inventoryId = String(result.inventory.id)
+        const created = result.inventory.batches?.at(-1)
+        await loadFromApi()
+        toast.success('Batch added', { description: batchInput.batchNumber })
+        return {
+          ok: true,
+          inventoryId,
+          batchId: created?.id ? String(created.id) : null,
+        }
+>>>>>>> origin/feature/frontend-integration
       } catch (error) {
         toast.error(error.message ?? 'Unable to add batch')
         return { ok: false, error: error.message }
@@ -169,7 +239,14 @@ export function InventoryProvider({ children }) {
           expiryDate: updates.expiryDate,
           unitPrice: updates.sellingPrice == null ? undefined : Number(updates.sellingPrice),
           mrp: updates.mrp == null ? undefined : Number(updates.mrp),
+<<<<<<< HEAD
           purchasePrice: updates.purchasePrice == null || updates.purchasePrice === '' ? undefined : Number(updates.purchasePrice),
+=======
+          purchasePrice:
+            updates.purchasePrice == null || updates.purchasePrice === ''
+              ? undefined
+              : Number(updates.purchasePrice),
+>>>>>>> origin/feature/frontend-integration
         })
         await loadFromApi()
         toast.success('Batch updated')
@@ -182,6 +259,7 @@ export function InventoryProvider({ children }) {
     [batches, loadFromApi],
   )
 
+<<<<<<< HEAD
   const updateMedicineThreshold = useCallback((medicineId, lowStockThreshold) => {
     setSettingsById((current) => ({ ...current, [medicineId]: { ...current[medicineId], lowStockThreshold } }))
     setMedicines((current) =>
@@ -192,6 +270,10 @@ export function InventoryProvider({ children }) {
 
   const updateInventorySettings = useCallback(
     (medicineId, settings, actor) => {
+=======
+  const updateInventorySettings = useCallback(
+    async (medicineId, settings, actor) => {
+>>>>>>> origin/feature/frontend-integration
       const permission = canEditInventorySettings(actor)
       if (!permission.ok) return { ok: false, error: permission.reason }
 
@@ -204,13 +286,17 @@ export function InventoryProvider({ children }) {
       if (!medicine) return { ok: false, error: 'Medicine not found.' }
 
       const pharmacySku = parsed.data.pharmacySku?.trim() || null
+<<<<<<< HEAD
       const notes = parsed.data.notes?.trim() || null
       const preferredSupplierId = parsed.data.preferredSupplierId?.trim() || null
 
+=======
+>>>>>>> origin/feature/frontend-integration
       if (pharmacySku && findPharmacySkuDuplicate(medicines, pharmacySku, medicineId)) {
         return { ok: false, error: 'This pharmacy SKU is already assigned to another medicine.' }
       }
 
+<<<<<<< HEAD
       const nextSettings = {
         lowStockThreshold: parsed.data.lowStockThreshold,
         pharmacySku,
@@ -225,6 +311,24 @@ export function InventoryProvider({ children }) {
       return { ok: true }
     },
     [medicines],
+=======
+      try {
+        await pharmacyApi.updateInventorySettings(medicineId, toInventorySettingsPayload(parsed.data))
+        await loadFromApi()
+        toast.success('Inventory settings saved')
+        return { ok: true }
+      } catch (error) {
+        return { ok: false, error: error.message ?? 'Unable to save inventory settings.' }
+      }
+    },
+    [loadFromApi, medicines],
+  )
+
+  const updateMedicineThreshold = useCallback(
+    (medicineId, lowStockThreshold, actor) =>
+      updateInventorySettings(medicineId, { lowStockThreshold }, actor),
+    [updateInventorySettings],
+>>>>>>> origin/feature/frontend-integration
   )
 
   const adjustBatchStock = useCallback(
@@ -299,4 +403,8 @@ export function useInventory() {
     throw new Error('useInventory must be used within InventoryProvider')
   }
   return context
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> origin/feature/frontend-integration

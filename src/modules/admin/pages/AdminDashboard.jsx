@@ -144,7 +144,11 @@ export function AdminDashboard() {
     <div className="space-y-6">
       <PageHeader
         title="Platform overview"
+<<<<<<< HEAD
         description="Live Super Admin metrics from the MediReech API."
+=======
+        description="Live Super Admin metrics from the MediReach API."
+>>>>>>> origin/feature/frontend-integration
       />
 
       <Card title="Activity date range" description="Applies to reservation and registration trend charts.">

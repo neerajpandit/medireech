@@ -32,12 +32,31 @@ export const pharmacyApi = {
   listInventory(params) {
     return api.get(endpoints.pharmacy.inventory, { params }).then(payloadOf)
   },
+<<<<<<< HEAD
+=======
+  lookupInventoryByCode(code) {
+    return api.get(endpoints.pharmacy.inventoryLookupByCode, { params: { code } }).then(dataOf)
+  },
+>>>>>>> origin/feature/frontend-integration
   getInventory(inventoryId) {
     return api.get(endpoints.pharmacy.inventoryItem(inventoryId)).then(dataOf)
   },
   createInventory(body) {
     return api.post(endpoints.pharmacy.createInventory, body).then(dataOf)
   },
+<<<<<<< HEAD
+=======
+  extractPurchaseInvoice(file) {
+    const body = new FormData()
+    body.append('invoiceFile', file)
+    return api
+      .post(endpoints.pharmacy.extractPurchaseInvoice, body, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+        timeout: 120000,
+      })
+      .then(dataOf)
+  },
+>>>>>>> origin/feature/frontend-integration
   updateBatch(inventoryId, batchId, body) {
     return api.patch(endpoints.pharmacy.inventoryBatch(inventoryId, batchId), body).then(dataOf)
   },
@@ -47,9 +66,39 @@ export const pharmacyApi = {
   updateInventoryStatus(inventoryId, body) {
     return api.patch(endpoints.pharmacy.inventoryStatus(inventoryId), body).then(dataOf)
   },
+<<<<<<< HEAD
   listStockMovements(params) {
     return api.get(endpoints.pharmacy.stockMovements, { params }).then(payloadOf)
   },
+=======
+  updateInventorySettings(inventoryId, body) {
+    return api.patch(endpoints.pharmacy.inventorySettings(inventoryId), body).then(dataOf)
+  },
+  listStockMovements(params) {
+    return api.get(endpoints.pharmacy.stockMovements, { params }).then(payloadOf)
+  },
+  createOfflineSale(body) {
+    return api.post(endpoints.pharmacy.pharmacySales, body).then(dataOf)
+  },
+  listOfflineSales(params) {
+    return api.get(endpoints.pharmacy.pharmacySales, { params }).then(payloadOf)
+  },
+  getDashboardOverview(params) {
+    return api.get(endpoints.pharmacy.dashboardOverview, { params }).then(dataOf)
+  },
+  getOfflineSale(saleId) {
+    return api.get(endpoints.pharmacy.pharmacySale(saleId)).then(dataOf)
+  },
+  recordSupplierPurchase(body) {
+    return api.post(endpoints.pharmacy.supplierPurchases, body).then(dataOf)
+  },
+  listSupplierPurchases(params) {
+    return api.get(endpoints.pharmacy.supplierPurchases, { params }).then(payloadOf)
+  },
+  getSupplierPurchase(purchaseId) {
+    return api.get(endpoints.pharmacy.supplierPurchase(purchaseId)).then(dataOf)
+  },
+>>>>>>> origin/feature/frontend-integration
 
   listReservations(params) {
     return api.get(endpoints.pharmacy.reservations, { params }).then(payloadOf)
@@ -86,6 +135,31 @@ export const pharmacyApi = {
     return api.patch(endpoints.pharmacy.notificationPreferences, body).then(dataOf)
   },
 
+<<<<<<< HEAD
+=======
+  listSuppliers(params) {
+    return api.get(endpoints.pharmacy.suppliers, { params }).then(payloadOf)
+  },
+  listPurchaseSupplierOptions(params) {
+    return api.get(endpoints.pharmacy.purchaseSupplierOptions, { params }).then(dataOf)
+  },
+  getSupplier(supplierId) {
+    return api.get(endpoints.pharmacy.supplier(supplierId)).then(dataOf)
+  },
+  getSupplierFinancialOverview(supplierId) {
+    return api.get(endpoints.pharmacy.supplierFinancialOverview(supplierId)).then(dataOf)
+  },
+  listSupplierTransactions(supplierId, params) {
+    return api.get(endpoints.pharmacy.supplierTransactions(supplierId), { params }).then(payloadOf)
+  },
+  createSupplier(body) {
+    return api.post(endpoints.pharmacy.suppliers, body).then(dataOf)
+  },
+  updateSupplier(supplierId, body) {
+    return api.patch(endpoints.pharmacy.supplier(supplierId), body).then(dataOf)
+  },
+
+>>>>>>> origin/feature/frontend-integration
   listStaff(params) {
     return api.get(endpoints.pharmacy.staff, { params }).then(payloadOf)
   },
