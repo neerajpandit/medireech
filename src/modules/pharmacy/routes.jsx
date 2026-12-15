@@ -1,18 +1,9 @@
-<<<<<<< HEAD
-import { Navigate } from 'react-router-dom'
-=======
 import { Navigate, Outlet } from 'react-router-dom'
->>>>>>> origin/feature/frontend-integration
 import { PlaceholderPage } from '../../components/layout/PlaceholderPage'
 import { ROLES } from '../../constants/roles'
 import { RoleGuard } from '../../routes/RoleGuard'
 import { LazyPharmacyDashboard } from './pages/LazyPharmacyDashboard'
 import { LazyPharmacyReservations } from './pages/LazyPharmacyReservations'
-<<<<<<< HEAD
-import { InventoryLayout } from './components/inventory/InventoryLayout'
-import { LazyAddBatch } from './pages/LazyAddBatch'
-import { LazyAddMedicine } from './pages/LazyAddMedicine'
-=======
 import { LazyOfflineSale } from './pages/LazyOfflineSale'
 import { LazySaleHistory } from './pages/LazySaleHistory'
 import { InventoryLayout } from './components/inventory/InventoryLayout'
@@ -20,7 +11,6 @@ import { LazyAddBatch } from './pages/LazyAddBatch'
 import { LazyAddPurchaseLanding } from './pages/LazyAddPurchaseLanding'
 import { LazyManualPurchaseEntry } from './pages/LazyManualPurchaseEntry'
 import { LazyUploadPurchaseInvoice } from './pages/LazyUploadPurchaseInvoice'
->>>>>>> origin/feature/frontend-integration
 import { LazyEditBatch } from './pages/LazyEditBatch'
 import { LazyMedicineDetails } from './pages/LazyMedicineDetails'
 import { LazyPharmacyInventory } from './pages/LazyPharmacyInventory'
@@ -35,13 +25,10 @@ import { LazySubmitMedicineSuggestionPage } from './pages/LazySubmitMedicineSugg
 import { LazyPharmacyMedicineSuggestionDetailsPage } from './pages/LazyPharmacyMedicineSuggestionDetailsPage'
 import { CatalogueLayout } from './components/catalogue/CatalogueLayout'
 import { LazyPharmacyCataloguePage } from './pages/LazyPharmacyCataloguePage'
-<<<<<<< HEAD
-=======
 import { LazyPharmacySupplierDetail } from './pages/LazyPharmacySupplierDetail'
 import { LazyPharmacySupplierNew, LazyPharmacySupplierEdit } from './pages/LazyPharmacySupplierForm'
 import { LazyPharmacySuppliers } from './pages/LazyPharmacySuppliers'
 import { LazySupplierPurchases } from './pages/LazySupplierPurchases'
->>>>>>> origin/feature/frontend-integration
 import { LazyPharmacyProfilePage } from './pages/LazyPharmacyProfilePage'
 import { LazyPharmacyStaffPage } from './pages/LazyPharmacyStaffPage'
 import { LazyPharmacyNotificationsPage } from './pages/LazyPharmacyNotificationsPage'
@@ -70,8 +57,6 @@ const pharmacyRouteChildren = [
     element: <LazyPharmacyReservations />,
   },
   {
-<<<<<<< HEAD
-=======
     id: 'pharmacy-counter-sale',
     path: 'counter-sale',
     handle: {
@@ -92,7 +77,6 @@ const pharmacyRouteChildren = [
     element: <LazySaleHistory />,
   },
   {
->>>>>>> origin/feature/frontend-integration
     id: 'pharmacy-inventory',
     path: 'inventory',
     element: <InventoryLayout />,
@@ -119,10 +103,6 @@ const pharmacyRouteChildren = [
       {
         id: 'pharmacy-inventory-add',
         path: 'add',
-<<<<<<< HEAD
-        handle: { crumb: 'Add medicine', title: 'Add medicine', description: 'Add a catalogue medicine to inventory.' },
-        element: <LazyAddMedicine />,
-=======
         element: <Outlet />,
         handle: { crumb: 'Add medicine' },
         children: [
@@ -156,7 +136,6 @@ const pharmacyRouteChildren = [
             element: <LazyUploadPurchaseInvoice />,
           },
         ],
->>>>>>> origin/feature/frontend-integration
       },
       {
         id: 'pharmacy-inventory-medicine',
@@ -212,8 +191,6 @@ const pharmacyRouteChildren = [
     ],
   },
   {
-<<<<<<< HEAD
-=======
     id: 'pharmacy-suppliers',
     path: 'suppliers',
     handle: {
@@ -258,18 +235,13 @@ const pharmacyRouteChildren = [
     ],
   },
   {
->>>>>>> origin/feature/frontend-integration
     id: 'pharmacy-catalogue',
     path: 'catalogue',
     element: <CatalogueLayout />,
     handle: {
       crumb: 'Catalogue',
       title: 'Catalogue',
-<<<<<<< HEAD
-      description: 'Browse the official MediReech medicine catalogue.',
-=======
       description: 'Browse the official MediReach medicine catalogue.',
->>>>>>> origin/feature/frontend-integration
     },
     children: [{ id: 'pharmacy-catalogue-index', index: true, element: <LazyPharmacyCataloguePage /> }],
   },

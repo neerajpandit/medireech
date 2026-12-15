@@ -2,15 +2,6 @@ import { formatCatalogueField } from '../../../admin/utils/medicineCatalogueAdap
 import { CategoryBreadcrumb } from './CategoryBreadcrumb'
 import { MEDICINE_CATEGORIES } from '../../../../constants/medicineCategories'
 
-<<<<<<< HEAD
-export function CatalogueSummaryCard({ item, title = 'Catalogue details' }) {
-  if (!item) return null
-
-  return (
-    <section className="rounded-lg border border-line bg-canvas px-4 py-3 text-sm" aria-label={title}>
-      <p className="font-semibold text-ink">{title}</p>
-      <p className="mt-1 text-xs text-muted">Read-only central catalogue record · ID {item.catalogueId ?? item.id}</p>
-=======
 export function CatalogueSummaryCard({ item, title = 'Catalogue details', subtitle }) {
   if (!item) return null
 
@@ -23,7 +14,6 @@ export function CatalogueSummaryCard({ item, title = 'Catalogue details', subtit
       {!isLocal ? (
         <p className="mt-1 text-xs text-muted">Read-only central catalogue record · ID {item.catalogueId ?? item.id}</p>
       ) : null}
->>>>>>> origin/feature/frontend-integration
       <dl className="mt-4 grid gap-3 sm:grid-cols-2">
         <div>
           <dt className="text-muted">Medicine name</dt>

@@ -134,11 +134,7 @@ export const adminRoutes = [
         handle: {
           crumb: 'Pharmacy Owner Accounts',
           title: 'Pharmacy Owner Accounts',
-<<<<<<< HEAD
-          description: 'Create and manage primary owner accounts for approved MediReech pharmacies.',
-=======
           description: 'Create and manage primary owner accounts for approved MediReach pharmacies.',
->>>>>>> origin/feature/frontend-integration
         },
         element: <LazyPharmacyOwnersList />,
       },
@@ -172,11 +168,7 @@ export const adminRoutes = [
         handle: {
           crumb: 'Approved Pharmacies',
           title: 'Approved Pharmacies',
-<<<<<<< HEAD
-          description: 'Manage verified pharmacies registered on the MediReech platform.',
-=======
           description: 'Manage verified pharmacies registered on the MediReach platform.',
->>>>>>> origin/feature/frontend-integration
         },
         element: <LazyApprovedPharmaciesList />,
       },

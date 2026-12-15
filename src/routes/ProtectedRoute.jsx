@@ -1,13 +1,4 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
-<<<<<<< HEAD
-import { LoadingSpinner } from '../components/ui/LoadingSpinner'
-import { useAuth, useAuthStatus } from '../hooks/useAuth'
-import { routePaths } from './routePaths'
-
-export function ProtectedRoute() {
-  const user = useAuth()
-  const status = useAuthStatus()
-=======
 import { useDispatch } from 'react-redux'
 import { ErrorState } from '../components/feedback/ErrorState'
 import { LoadingSpinner } from '../components/ui/LoadingSpinner'
@@ -20,7 +11,6 @@ export function ProtectedRoute() {
   const user = useAuth()
   const status = useAuthStatus()
   const authError = useAuthError()
->>>>>>> origin/feature/frontend-integration
   const location = useLocation()
 
   if (status === 'loading') {
@@ -31,8 +21,6 @@ export function ProtectedRoute() {
     )
   }
 
-<<<<<<< HEAD
-=======
   if (status === 'error') {
     return (
       <div className="flex min-h-screen items-center justify-center bg-canvas px-4">
@@ -47,7 +35,6 @@ export function ProtectedRoute() {
     )
   }
 
->>>>>>> origin/feature/frontend-integration
   if (!user) {
     return <Navigate to={routePaths.login} replace state={{ from: location.pathname }} />
   }

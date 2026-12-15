@@ -188,8 +188,6 @@ export function findCatalogueDuplicate(medicines, catalogueId) {
   return medicines.find((medicine) => medicine.catalogueId === catalogueId) ?? null
 }
 
-<<<<<<< HEAD
-=======
 const norm = (value) => String(value ?? '').trim().toLowerCase()
 
 export function findLocalMedicineDuplicate(medicines, { medicineName, strength, dosageForm }) {
@@ -203,7 +201,6 @@ export function findLocalMedicineDuplicate(medicines, { medicineName, strength, 
   )
 }
 
->>>>>>> origin/feature/frontend-integration
 export function batchExpiryFilter(batch, expiryRange, now = Date.now()) {
   if (!expiryRange) return true
   const expired = isBatchExpired(batch, now)

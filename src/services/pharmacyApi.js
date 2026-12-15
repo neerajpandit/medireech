@@ -32,20 +32,15 @@ export const pharmacyApi = {
   listInventory(params) {
     return api.get(endpoints.pharmacy.inventory, { params }).then(payloadOf)
   },
-<<<<<<< HEAD
-=======
   lookupInventoryByCode(code) {
     return api.get(endpoints.pharmacy.inventoryLookupByCode, { params: { code } }).then(dataOf)
   },
->>>>>>> origin/feature/frontend-integration
   getInventory(inventoryId) {
     return api.get(endpoints.pharmacy.inventoryItem(inventoryId)).then(dataOf)
   },
   createInventory(body) {
     return api.post(endpoints.pharmacy.createInventory, body).then(dataOf)
   },
-<<<<<<< HEAD
-=======
   extractPurchaseInvoice(file) {
     const body = new FormData()
     body.append('invoiceFile', file)
@@ -56,7 +51,6 @@ export const pharmacyApi = {
       })
       .then(dataOf)
   },
->>>>>>> origin/feature/frontend-integration
   updateBatch(inventoryId, batchId, body) {
     return api.patch(endpoints.pharmacy.inventoryBatch(inventoryId, batchId), body).then(dataOf)
   },
@@ -66,11 +60,6 @@ export const pharmacyApi = {
   updateInventoryStatus(inventoryId, body) {
     return api.patch(endpoints.pharmacy.inventoryStatus(inventoryId), body).then(dataOf)
   },
-<<<<<<< HEAD
-  listStockMovements(params) {
-    return api.get(endpoints.pharmacy.stockMovements, { params }).then(payloadOf)
-  },
-=======
   updateInventorySettings(inventoryId, body) {
     return api.patch(endpoints.pharmacy.inventorySettings(inventoryId), body).then(dataOf)
   },
@@ -98,7 +87,6 @@ export const pharmacyApi = {
   getSupplierPurchase(purchaseId) {
     return api.get(endpoints.pharmacy.supplierPurchase(purchaseId)).then(dataOf)
   },
->>>>>>> origin/feature/frontend-integration
 
   listReservations(params) {
     return api.get(endpoints.pharmacy.reservations, { params }).then(payloadOf)
@@ -135,8 +123,6 @@ export const pharmacyApi = {
     return api.patch(endpoints.pharmacy.notificationPreferences, body).then(dataOf)
   },
 
-<<<<<<< HEAD
-=======
   listSuppliers(params) {
     return api.get(endpoints.pharmacy.suppliers, { params }).then(payloadOf)
   },
@@ -159,7 +145,6 @@ export const pharmacyApi = {
     return api.patch(endpoints.pharmacy.supplier(supplierId), body).then(dataOf)
   },
 
->>>>>>> origin/feature/frontend-integration
   listStaff(params) {
     return api.get(endpoints.pharmacy.staff, { params }).then(payloadOf)
   },

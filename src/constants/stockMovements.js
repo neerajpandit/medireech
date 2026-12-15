@@ -52,11 +52,7 @@ export const MOVEMENT_TYPE_LABELS = {
   [MOVEMENT_TYPES.PURCHASE_RECEIVED]: 'Purchase received',
   [MOVEMENT_TYPES.RESERVATION_HOLD]: 'Reservation hold',
   [MOVEMENT_TYPES.RESERVATION_RELEASE]: 'Reservation release',
-<<<<<<< HEAD
-  [MOVEMENT_TYPES.SALE_COLLECTED]: 'Sale collected',
-=======
   [MOVEMENT_TYPES.SALE_COLLECTED]: 'Sale / counter bill',
->>>>>>> origin/feature/frontend-integration
   [MOVEMENT_TYPES.CUSTOMER_RETURN]: 'Customer return',
   [MOVEMENT_TYPES.SUPPLIER_RETURN]: 'Supplier return',
   [MOVEMENT_TYPES.DAMAGE]: 'Damage',

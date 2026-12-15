@@ -1,17 +1,10 @@
-<<<<<<< HEAD
-import { endpoints } from './endpoints'
-import { normalizeApiError } from '../utils/apiError'
-=======
 import { endpoints } from './endpoints.js'
 import { normalizeApiError } from '../utils/apiError'
 import { shouldAttemptTokenRefresh, shouldSkipAuthRefresh } from './authRefreshPolicy'
->>>>>>> origin/feature/frontend-integration
 
 let readAccessToken = () => null
 let handleUnauthorized = () => {}
 let refreshPromise = null
-<<<<<<< HEAD
-=======
 let queuedRequests = []
 
 const drainRefreshQueue = (error) => {
@@ -26,29 +19,12 @@ const drainRefreshQueue = (error) => {
     entry.resolve(entry.client.request(entry.config))
   }
 }
->>>>>>> origin/feature/frontend-integration
 
 export function registerAuthHandlers(handlers) {
   readAccessToken = handlers.readAccessToken ?? readAccessToken
   handleUnauthorized = handlers.handleUnauthorized ?? handleUnauthorized
 }
 
-<<<<<<< HEAD
-function shouldSkipRefresh(config) {
-  const url = config?.url || ''
-
-  return (
-    config?.__isRetry ||
-    url.includes(endpoints.auth.refresh) ||
-    url.includes(endpoints.auth.login) ||
-    url.includes(endpoints.auth.logout) ||
-    url.includes('/auth/customer/') ||
-    url.includes(endpoints.pharmacy.register)
-  )
-}
-
-=======
->>>>>>> origin/feature/frontend-integration
 export function attachInterceptors(client) {
   client.interceptors.request.use((config) => {
     const token = readAccessToken()
@@ -64,32 +40,6 @@ export function attachInterceptors(client) {
       const normalized = normalizeApiError(error)
       const originalConfig = error?.config
 
-<<<<<<< HEAD
-      if (normalized.status !== 401 || !originalConfig || shouldSkipRefresh(originalConfig)) {
-        if (normalized.status === 401) handleUnauthorized()
-        return Promise.reject(normalized)
-      }
-
-      try {
-        if (!refreshPromise) {
-          refreshPromise = client
-            .post(endpoints.auth.refresh, {}, { __isRetry: true })
-            .finally(() => {
-              refreshPromise = null
-            })
-        }
-
-        await refreshPromise
-        originalConfig.__isRetry = true
-        return client.request(originalConfig)
-      } catch {
-        handleUnauthorized()
-        return Promise.reject(normalized)
-      }
-    },
-  )
-}
-=======
       if (!shouldAttemptTokenRefresh(normalized.status, originalConfig)) {
         return Promise.reject(normalized)
       }
@@ -131,4 +81,3 @@ export function attachInterceptors(client) {
     },
   )
 }
->>>>>>> origin/feature/frontend-integration

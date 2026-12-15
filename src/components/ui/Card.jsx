@@ -19,11 +19,7 @@ export function Card({
           {action}
         </header>
       ) : null}
-<<<<<<< HEAD
-      <div className={padded ? 'p-5' : undefined}>{children}</div>
-=======
       <div className={cn(padded ? 'p-5' : undefined, 'min-w-0 max-w-full')}>{children}</div>
->>>>>>> origin/feature/frontend-integration
     </section>
   )
 }

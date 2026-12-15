@@ -1,40 +1,24 @@
-<<<<<<< HEAD
-=======
 import { useState } from 'react'
->>>>>>> origin/feature/frontend-integration
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { useDispatch } from 'react-redux'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-<<<<<<< HEAD
-import { toast } from 'sonner'
-import { z } from 'zod'
-import { BrandMark } from '../../../components/layout/BrandMark'
-import { Button } from '../../../components/ui/Button'
-import { Card } from '../../../components/ui/Card'
-=======
 import { ArrowRight, CheckCircle2, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck, Sparkles } from 'lucide-react'
 import { toast } from 'sonner'
 import { z } from 'zod'
 import { Button } from '../../../components/ui/Button'
->>>>>>> origin/feature/frontend-integration
 import { Input } from '../../../components/ui/Input'
 import { LoadingSpinner } from '../../../components/ui/LoadingSpinner'
 import { useAuth, useAuthStatus } from '../../../hooks/useAuth'
 import { homePathForRole, routePaths } from '../../../routes/routePaths'
 import { login } from '../authSlice'
-<<<<<<< HEAD
-=======
 import './login-page.css'
->>>>>>> origin/feature/frontend-integration
 
 const loginSchema = z.object({
   identifier: z.string().trim().min(3, 'Enter your username or email'),
   password: z.string().min(8, 'Password must be at least 8 characters'),
 })
 
-<<<<<<< HEAD
-=======
 function MediReachLogo() {
   return (
     <div className="login-brand" aria-label="MediReach">
@@ -73,17 +57,13 @@ function HealthcareArtwork() {
   )
 }
 
->>>>>>> origin/feature/frontend-integration
 export function LoginPage() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const location = useLocation()
   const user = useAuth()
   const status = useAuthStatus()
-<<<<<<< HEAD
-=======
   const [showPassword, setShowPassword] = useState(false)
->>>>>>> origin/feature/frontend-integration
   const {
     register,
     handleSubmit,
@@ -94,23 +74,10 @@ export function LoginPage() {
   })
 
   if (status === 'loading') {
-<<<<<<< HEAD
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-canvas">
-        <LoadingSpinner label="Checking session" />
-      </div>
-    )
-  }
-
-  if (user) {
-    return <Navigate to={homePathForRole(user.role)} replace />
-  }
-=======
     return <div className="flex min-h-screen items-center justify-center bg-canvas"><LoadingSpinner label="Checking session" /></div>
   }
 
   if (user) return <Navigate to={homePathForRole(user.role)} replace />
->>>>>>> origin/feature/frontend-integration
 
   const onSubmit = async ({ identifier, password }) => {
     const result = await dispatch(login({ identifier, password }))
@@ -120,54 +87,10 @@ export function LoginPage() {
       navigate(from || homePathForRole(result.payload.role), { replace: true })
       return
     }
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/frontend-integration
     toast.error(result.payload || 'Unable to sign in')
   }
 
   return (
-<<<<<<< HEAD
-    <div className="flex min-h-screen items-center justify-center bg-canvas px-4 py-10">
-      <div className="w-full max-w-md space-y-6">
-        <BrandMark area="Pharmacy and admin" />
-        <Card title="Sign in" description="Use your username or email and password.">
-          {location.state?.registered ? (
-            <div className="mb-4 rounded-lg border border-primary/20 bg-mint px-3 py-2 text-sm text-ink">
-              Pharmacy registration submitted. Sign in after an admin reviews the application.
-            </div>
-          ) : null}
-          <form className="space-y-4" noValidate onSubmit={handleSubmit(onSubmit)}>
-            <Input
-              label="Username or email"
-              autoComplete="username"
-              error={errors.identifier?.message}
-              required
-              {...register('identifier')}
-            />
-            <Input
-              label="Password"
-              type="password"
-              autoComplete="current-password"
-              error={errors.password?.message}
-              required
-              {...register('password')}
-            />
-            <Button type="submit" className="w-full" loading={isSubmitting}>
-              Sign in
-            </Button>
-          </form>
-          <p className="mt-4 text-sm text-muted">
-            Pharmacy owner?{' '}
-            <Link className="font-medium text-primary hover:underline" to={routePaths.register}>
-              Register your pharmacy
-            </Link>
-          </p>
-        </Card>
-      </div>
-    </div>
-=======
     <main className="login-page">
       <section className="login-visual-panel">
         <div className="login-visual-noise" />
@@ -227,6 +150,5 @@ export function LoginPage() {
         <footer className="login-form-footer"><span>© {new Date().getFullYear()} MediReach</span><span>Smarter Pharmacy. Healthier Tomorrow.</span></footer>
       </section>
     </main>
->>>>>>> origin/feature/frontend-integration
   )
 }

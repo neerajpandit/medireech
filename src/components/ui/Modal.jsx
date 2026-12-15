@@ -35,13 +35,8 @@ export function Modal({ open, title, description, onClose, children, footer }) {
         tabIndex={-1}
         className="relative z-10 flex max-h-[min(90vh,100%)] w-full max-w-lg flex-col rounded-card bg-surface p-6 shadow-card outline-none"
       >
-<<<<<<< HEAD
-        <div className="flex shrink-0 items-start justify-between gap-4">
-          <div>
-=======
         <div className="flex min-w-0 shrink-0 items-start justify-between gap-4">
           <div className="min-w-0 flex-1">
->>>>>>> origin/feature/frontend-integration
             <h2 id={titleId} className="text-lg font-semibold text-ink">
               {title}
             </h2>

@@ -4,8 +4,6 @@
 */
 export const endpoints = {
   health: '/health',
-<<<<<<< HEAD
-=======
   public: {
     medicinesAutocomplete: '/medicines/autocomplete',
     medicinesSearch: '/medicines/search',
@@ -15,7 +13,6 @@ export const endpoints = {
     pharmaciesNearby: '/pharmacies/nearby',
     pharmacy: (pharmacyId) => `/pharmacies/${pharmacyId}/public`,
   },
->>>>>>> origin/feature/frontend-integration
   auth: {
     login: '/auth/login',
     logout: '/auth/logout',
@@ -28,12 +25,6 @@ export const endpoints = {
     myApplication: '/pharmacies/my-application',
     staff: '/pharmacies/staff',
     staffMember: (staffId) => `/pharmacies/staff/${staffId}`,
-<<<<<<< HEAD
-    suggestions: '/pharmacies/medicine-suggestions',
-    suggestion: (suggestionId) => `/pharmacies/medicine-suggestions/${suggestionId}`,
-    inventory: '/inventory/my-pharmacy',
-    createInventory: '/inventory',
-=======
     suppliers: '/pharmacies/suppliers',
     purchaseSupplierOptions: '/pharmacies/suppliers/purchase-options',
     supplier: (supplierId) => `/pharmacies/suppliers/${supplierId}`,
@@ -47,20 +38,15 @@ export const endpoints = {
     inventoryLookupByCode: '/inventory/lookup-by-code',
     createInventory: '/inventory',
     extractPurchaseInvoice: '/inventory/purchase-invoices/extract',
->>>>>>> origin/feature/frontend-integration
     inventoryItem: (inventoryId) => `/inventory/${inventoryId}`,
     inventoryBatch: (inventoryId, batchId) => `/inventory/${inventoryId}/batches/${batchId}`,
     inventoryAdjust: (inventoryId, batchId) => `/inventory/${inventoryId}/batches/${batchId}/adjust-stock`,
     inventoryStatus: (inventoryId) => `/inventory/${inventoryId}/status`,
-<<<<<<< HEAD
-    stockMovements: '/inventory/movements',
-=======
     inventorySettings: (inventoryId) => `/inventory/${inventoryId}/settings`,
     stockMovements: '/inventory/movements',
     pharmacySales: '/pharmacy-sales',
     pharmacySale: (saleId) => `/pharmacy-sales/${saleId}`,
     dashboardOverview: '/pharmacy/dashboard/overview',
->>>>>>> origin/feature/frontend-integration
     reservations: '/reservations/pharmacy',
     reservation: (reservationId) => `/reservations/pharmacy/${reservationId}`,
     reservationAccept: (reservationId) => `/reservations/${reservationId}/accept`,

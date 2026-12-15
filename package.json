@@ -1,9 +1,5 @@
 {
-<<<<<<< HEAD
-  "name": "medireech-frontend",
-=======
   "name": "medireach-frontend",
->>>>>>> origin/feature/frontend-integration
   "private": true,
   "version": "0.1.0",
   "description": "MediReech pharmacy and super admin dashboards",
@@ -16,20 +12,13 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint .",
-<<<<<<< HEAD
-    "test": "node --test src/modules/admin/utils/supportTicketQueries.test.js src/modules/pharmacy/utils/catalogueQueries.test.js src/modules/pharmacy/utils/inventoryQueries.test.js src/modules/pharmacy/utils/batchFefo.test.js src/modules/pharmacy/utils/batchPresentation.test.js src/modules/pharmacy/utils/stockMovementEngine.test.js src/modules/pharmacy/utils/stockMovementQueries.test.js"
-=======
     "test": "node --test src/utils/navigation.test.js src/utils/apiError.test.js src/services/authRefreshPolicy.test.js src/modules/admin/utils/supportTicketQueries.test.js src/modules/pharmacy/utils/catalogueQueries.test.js src/modules/pharmacy/utils/inventoryQueries.test.js src/modules/pharmacy/utils/batchFefo.test.js src/modules/pharmacy/utils/batchPresentation.test.js src/modules/pharmacy/utils/stockMovementEngine.test.js src/modules/pharmacy/utils/stockMovementQueries.test.js src/modules/pharmacy/utils/pharmacyStaffAccess.test.js src/modules/pharmacy/utils/purchaseCalculations.test.js src/modules/pharmacy/utils/supplierPurchaseMappers.test.js src/modules/pharmacy/utils/purchaseSupplierOptions.test.js src/modules/pharmacy/utils/offlineSaleCalculations.test.js src/modules/pharmacy/utils/inventoryBarcodeLookup.test.js src/modules/pharmacy/utils/pharmacyDashboardRange.test.js src/modules/customer/routes/customerRoutePaths.test.js src/modules/customer/utils/locationStorage.test.js src/modules/customer/utils/medicineSearchParams.test.js src/modules/customer/utils/medicineDisplay.test.js src/modules/customer/hooks/useMedicineAutocomplete.test.js src/modules/customer/utils/aggregatePharmacyAvailability.test.js src/modules/customer/utils/customerCartStorage.test.js src/modules/customer/utils/sortAggregatedPharmacies.test.js src/modules/customer/utils/pharmacyMaps.test.js src/modules/pharmacy/components/layout/pharmacyMobileNav.test.js"
->>>>>>> origin/feature/frontend-integration
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.0",
     "@reduxjs/toolkit": "^2.13.0",
     "axios": "^1.21.0",
-<<<<<<< HEAD
-=======
-    "html5-qrcode": "^2.3.8",
->>>>>>> origin/feature/frontend-integration
+    "html5-qrcode": "^2.3.9",
     "lucide-react": "^1.66.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

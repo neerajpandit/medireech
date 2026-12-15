@@ -103,11 +103,7 @@ export function PharmacyReactivation() {
     <div className="space-y-6">
       <PageHeader
         title="Suspended account"
-<<<<<<< HEAD
-        description="Your pharmacy platform access is restricted until reactivation is approved by MediReech Super Admin."
-=======
         description="Your pharmacy platform access is restricted until reactivation is approved by MediReach Super Admin."
->>>>>>> origin/feature/frontend-integration
       />
 
       <Card title={pharmacy.pharmacyName}>

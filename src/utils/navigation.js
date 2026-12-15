@@ -1,10 +1,3 @@
-<<<<<<< HEAD
-export function filterNavigation(items, role) {
-  return items.reduce((visible, item) => {
-    if (item.roles && !item.roles.includes(role)) return visible
-
-    const children = item.children ? filterNavigation(item.children, role) : undefined
-=======
 export function isSectionNavigation(items) {
   return Boolean(items?.length && items[0].sectionLabel && Array.isArray(items[0].items))
 }
@@ -14,7 +7,6 @@ export function filterFlatNavigation(items, role) {
     if (item.roles && !item.roles.includes(role)) return visible
 
     const children = item.children ? filterFlatNavigation(item.children, role) : undefined
->>>>>>> origin/feature/frontend-integration
     if (item.children && children.length === 0) return visible
 
     visible.push({ ...item, children })
@@ -22,8 +14,6 @@ export function filterFlatNavigation(items, role) {
   }, [])
 }
 
-<<<<<<< HEAD
-=======
 export function filterNavigation(items, role) {
   if (isSectionNavigation(items)) {
     return items
@@ -37,7 +27,6 @@ export function filterNavigation(items, role) {
   return filterFlatNavigation(items, role)
 }
 
->>>>>>> origin/feature/frontend-integration
 export function isPathActive(pathname, to, end = true) {
   if (!to) return false
   if (end) return pathname === to
@@ -51,8 +40,6 @@ export function childIsActive(children, pathname) {
     return childIsActive(child.children, pathname)
   })
 }
-<<<<<<< HEAD
-=======
 
 export function flattenNavigationItems(items) {
   if (isSectionNavigation(items)) {
@@ -60,4 +47,3 @@ export function flattenNavigationItems(items) {
   }
   return items
 }
->>>>>>> origin/feature/frontend-integration

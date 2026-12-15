@@ -51,11 +51,7 @@ export function ApprovedPharmaciesList() {
   const route = [...matches].reverse().find((match) => match.handle?.title)
   const title = route?.handle?.title ?? 'Approved Pharmacies'
   const description =
-<<<<<<< HEAD
-    route?.handle?.description ?? 'Manage verified pharmacies registered on the MediReech platform.'
-=======
     route?.handle?.description ?? 'Manage verified pharmacies registered on the MediReach platform.'
->>>>>>> origin/feature/frontend-integration
 
   const { loadState, pharmacies, ensureLoaded, reload, activateAccount, deactivateAccount, suspendPharmacy } =
     useApprovedPharmacies()

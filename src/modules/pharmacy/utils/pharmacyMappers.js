@@ -134,18 +134,11 @@ export function flattenInventoryList(inventories = []) {
       strength: catalogue.strength,
       dosageForm: catalogue.dosageForm,
       prescriptionCategory: catalogue.prescriptionType,
-<<<<<<< HEAD
-      lowStockThreshold: 20,
-      pharmacySku: null,
-      notes: null,
-      preferredSupplierId: null,
-=======
       lowStockThreshold: row.lowStockThreshold ?? null,
       effectiveLowStockThreshold: row.effectiveLowStockThreshold ?? null,
       pharmacySku: row.pharmacySku ?? null,
       notes: row.notes ?? null,
       preferredSupplierId: row.preferredSupplierId ?? null,
->>>>>>> origin/feature/frontend-integration
       isActive: row.isActive !== false,
     })
 
@@ -164,13 +157,10 @@ export function flattenInventoryList(inventories = []) {
         sellingPrice: batch.unitPrice ?? 0,
         status: batch.isActive === false ? 'INACTIVE' : 'ACTIVE',
         manufacturer: null,
-<<<<<<< HEAD
-=======
         hsn: batch.hsn ?? null,
         gstRate: batch.gstRate ?? null,
         billedQuantity: batch.billedQuantity ?? null,
         freeQuantity: batch.freeQuantity ?? null,
->>>>>>> origin/feature/frontend-integration
       })
     }
   }
@@ -186,13 +176,10 @@ export function mapStockMovementFromApi(row) {
     STOCK_ADDED: 'STOCK_FOUND',
     STOCK_REMOVED: 'STOCK_LOSS',
     STOCK_ADJUSTED: 'STOCK_CORRECTION',
-<<<<<<< HEAD
-=======
     STOCK_RESERVED: 'RESERVATION_HOLD',
     STOCK_RELEASED: 'RESERVATION_RELEASE',
     STOCK_COLLECTED: 'SALE_COLLECTED',
     STOCK_SOLD: 'SALE_COLLECTED',
->>>>>>> origin/feature/frontend-integration
   }
 
   return {
@@ -242,17 +229,6 @@ export function mapStaffFromApi(row) {
   }
 }
 
-<<<<<<< HEAD
-export function toInventoryBatchPayload(batch) {
-  return {
-    batchNumber: batch.batchNumber,
-    manufacturingDate: batch.manufacturingDate || undefined,
-    expiryDate: batch.expiryDate,
-    physicalQuantity: Number(batch.receivedQuantity ?? batch.physicalQuantity),
-    unitPrice: Number(batch.sellingPrice ?? batch.unitPrice),
-    mrp: Number(batch.mrp),
-    purchasePrice: batch.purchasePrice === '' || batch.purchasePrice == null ? undefined : Number(batch.purchasePrice),
-=======
 export function toInventorySettingsPayload({ lowStockThreshold, pharmacySku, notes, preferredSupplierId } = {}) {
   const payload = {}
 
@@ -312,7 +288,6 @@ export function toInventoryBatchPayload(batch) {
     gstRate: batch.gstPercent === '' || batch.gstPercent == null ? undefined : Number(batch.gstPercent),
     billedQuantity: billed > 0 ? billed : undefined,
     freeQuantity: free > 0 ? free : undefined,
->>>>>>> origin/feature/frontend-integration
   }
 }
 

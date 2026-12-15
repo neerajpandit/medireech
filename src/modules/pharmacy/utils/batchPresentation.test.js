@@ -19,15 +19,9 @@ describe('batchPresentation', () => {
     assert.equal(getBatchPresentationStatus(batch, now), 'EXPIRED')
   })
 
-<<<<<<< HEAD
-  it('uses 90 and 30 day expiry bands', () => {
-    const near = { expiryDate: '2026-08-01', physicalQuantity: 10, reservedQuantity: 0 }
-    const critical = { expiryDate: '2026-06-20', physicalQuantity: 10, reservedQuantity: 0 }
-=======
   it('uses platform near-expiry and critical day bands', () => {
     const near = { expiryDate: '2026-06-25', physicalQuantity: 10, reservedQuantity: 0 }
     const critical = { expiryDate: '2026-06-10', physicalQuantity: 10, reservedQuantity: 0 }
->>>>>>> origin/feature/frontend-integration
     assert.equal(getBatchExpiryStatus(near, now), 'NEAR_EXPIRY')
     assert.equal(getBatchExpiryStatus(critical, now), 'CRITICAL_EXPIRY')
     assert.equal(getBatchPresentationStatus(critical, now), 'CRITICAL_EXPIRY')

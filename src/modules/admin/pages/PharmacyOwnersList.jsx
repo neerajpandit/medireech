@@ -35,11 +35,7 @@ export function PharmacyOwnersList() {
   const route = [...matches].reverse().find((match) => match.handle?.title)
   const title = route?.handle?.title ?? 'Pharmacy Owner Accounts'
   const description =
-<<<<<<< HEAD
-    route?.handle?.description ?? 'Create and manage primary owner accounts for approved MediReech pharmacies.'
-=======
     route?.handle?.description ?? 'Create and manage primary owner accounts for approved MediReach pharmacies.'
->>>>>>> origin/feature/frontend-integration
 
   const {
     loadState,

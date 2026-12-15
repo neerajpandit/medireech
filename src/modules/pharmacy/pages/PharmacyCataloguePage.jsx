@@ -202,11 +202,7 @@ export function PharmacyCataloguePage() {
               View inventory
             </Button>
           ) : isCatalogueAddable(row) ? (
-<<<<<<< HEAD
-            <Button size="sm" to={`${routePaths.pharmacy.inventoryAdd}?catalogueId=${encodeURIComponent(row.id)}`}>
-=======
             <Button size="sm" to={`${routePaths.pharmacy.inventoryAddManual}?catalogueId=${encodeURIComponent(row.id)}`}>
->>>>>>> origin/feature/frontend-integration
               Add to inventory
             </Button>
           ) : null}
@@ -221,11 +217,7 @@ export function PharmacyCataloguePage() {
     <div className="space-y-6">
       <PageHeader
         title={route?.handle?.title ?? 'Catalogue'}
-<<<<<<< HEAD
-        description="Browse the official MediReech medicine catalogue. You cannot edit central records here."
-=======
         description="Browse the official MediReach medicine catalogue. You cannot edit central records here."
->>>>>>> origin/feature/frontend-integration
         actions={
           <>
             <Button variant="outline" leftIcon={<ClipboardList className="h-4 w-4" />} to={routePaths.pharmacy.medicineSuggestions}>
@@ -354,11 +346,7 @@ export function PharmacyCataloguePage() {
                     {!inventoryByCatalogueId.has(row.id) && isCatalogueAddable(row) ? (
                       <Button
                         size="sm"
-<<<<<<< HEAD
-                        to={`${routePaths.pharmacy.inventoryAdd}?catalogueId=${encodeURIComponent(row.id)}`}
-=======
                         to={`${routePaths.pharmacy.inventoryAddManual}?catalogueId=${encodeURIComponent(row.id)}`}
->>>>>>> origin/feature/frontend-integration
                       >
                         Add
                       </Button>

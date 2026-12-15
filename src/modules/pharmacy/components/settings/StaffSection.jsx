@@ -8,10 +8,7 @@ import { STAFF_MEMBER_ROLES, STAFF_MEMBER_STATUS } from '../../../../constants/p
 import { formatDate } from '../../../../utils/format'
 import { EditStaffModal } from './EditStaffModal'
 import { InviteStaffModal } from './InviteStaffModal'
-<<<<<<< HEAD
-=======
 import { StaffMobileList } from './StaffMobileList'
->>>>>>> origin/feature/frontend-integration
 import { StatusBadgeFromMap } from './StatusBadgeFromMap'
 
 export function StaffSection({ staff, ownerAccountId, currentUserId, onInvite, onEdit, onDeactivate }) {
@@ -76,9 +73,6 @@ export function StaffSection({ staff, ownerAccountId, currentUserId, onInvite, o
       {staff.length === 0 ? (
         <EmptyState title="No staff yet" description="Invite pharmacists or general staff for this pharmacy." />
       ) : (
-<<<<<<< HEAD
-        <DataTable columns={columns} rows={staff} getRowKey={(row) => row.id} />
-=======
         <>
           <div className="hidden lg:block">
             <DataTable columns={columns} rows={staff} getRowKey={(row) => row.id} />
@@ -89,7 +83,6 @@ export function StaffSection({ staff, ownerAccountId, currentUserId, onInvite, o
             onDeactivate={(row) => setDeactivateTarget(row)}
           />
         </>
->>>>>>> origin/feature/frontend-integration
       )}
 
       <InviteStaffModal open={inviteOpen} onClose={() => setInviteOpen(false)} onSubmit={onInvite} />

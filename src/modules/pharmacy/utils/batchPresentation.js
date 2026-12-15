@@ -1,15 +1,9 @@
-<<<<<<< HEAD
-/** Batch-level expiry bands (IM-4). Medicine-level tiers may differ until IM-9. */
-export const BATCH_EXPIRY_NEAR_DAYS = 90
-export const BATCH_EXPIRY_CRITICAL_DAYS = 30
-=======
 import { EXPIRY_CRITICAL_DAYS, INVENTORY_NEAR_EXPIRY_DAYS } from '../../../config/inventory.js'
 
 /** Batch-level wider "near" band for presentation; platform near-expiry filter uses INVENTORY_NEAR_EXPIRY_DAYS. */
 export const BATCH_EXPIRY_NEAR_DAYS = INVENTORY_NEAR_EXPIRY_DAYS
 export const BATCH_EXPIRY_CRITICAL_DAYS = EXPIRY_CRITICAL_DAYS
 export const BATCH_NEAR_EXPIRY_DAYS = INVENTORY_NEAR_EXPIRY_DAYS
->>>>>>> origin/feature/frontend-integration
 
 function startOfDayMs(value) {
   const date = new Date(value)

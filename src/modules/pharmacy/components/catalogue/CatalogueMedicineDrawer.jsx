@@ -90,11 +90,7 @@ export function CatalogueMedicineDrawer({ open, medicine, inInventory, inventory
         {inInventory && inventoryMedicineId ? (
           <Button to={routePaths.pharmacy.medicineDetails(inventoryMedicineId)}>View inventory record</Button>
         ) : addable ? (
-<<<<<<< HEAD
-          <Button to={`${routePaths.pharmacy.inventoryAdd}?catalogueId=${encodeURIComponent(medicine.id)}`}>
-=======
           <Button to={`${routePaths.pharmacy.inventoryAddManual}?catalogueId=${encodeURIComponent(medicine.id)}`}>
->>>>>>> origin/feature/frontend-integration
             Add to inventory
           </Button>
         ) : (

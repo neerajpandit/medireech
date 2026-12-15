@@ -1,26 +1,16 @@
 import { BATCH_STATUS, STOCK_STATUS } from '../../../constants/inventoryStatus'
 import {
-<<<<<<< HEAD
-=======
   DEFAULT_LOW_STOCK_THRESHOLD,
   EXPIRY_CRITICAL_DAYS,
   EXPIRY_WARNING_DAYS,
   getEffectiveLowStockThreshold,
 } from '../../../config/inventory.js'
 import {
->>>>>>> origin/feature/frontend-integration
   getBatchExpiryStatus,
   getBatchPresentationStatus,
 } from './batchPresentation'
 
-<<<<<<< HEAD
-/** Near-expiry window (IM-9 may replace with configurable tiers). */
-export const EXPIRY_WARNING_DAYS = 60
-/** Critical expiry window within near-expiry band. */
-export const EXPIRY_CRITICAL_DAYS = 30
-=======
 export { DEFAULT_LOW_STOCK_THRESHOLD, EXPIRY_CRITICAL_DAYS, EXPIRY_WARNING_DAYS }
->>>>>>> origin/feature/frontend-integration
 
 function startOfDayMs(value) {
   const date = new Date(value)
@@ -127,11 +117,7 @@ export function getMedicineStockStatus(medicine, batches, now = Date.now()) {
   if (expiryStatus === 'EXPIRED') return 'EXPIRED'
   if (expiryStatus === 'CRITICAL_EXPIRY') return 'CRITICAL_EXPIRY'
   if (expiryStatus === 'NEAR_EXPIRY') return 'NEAR_EXPIRY'
-<<<<<<< HEAD
-  if (available <= medicine.lowStockThreshold) return 'LOW_STOCK'
-=======
   if (available <= getEffectiveLowStockThreshold(medicine)) return 'LOW_STOCK'
->>>>>>> origin/feature/frontend-integration
   return 'IN_STOCK'
 }
 

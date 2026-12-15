@@ -18,13 +18,9 @@ import { ExpiryStatusBadge } from '../components/inventory/ExpiryStatusBadge'
 import { InventorySettingsModal } from '../components/inventory/InventorySettingsModal'
 import { StockAdjustmentModal } from '../components/inventory/StockAdjustmentModal'
 import { StockStatusBadge } from '../components/inventory/StockStatusBadge'
-<<<<<<< HEAD
-import { useInventory } from '../context/InventoryProvider'
-=======
 import { getEffectiveLowStockThreshold } from '../../../config/inventory'
 import { useInventory } from '../context/InventoryProvider'
 import { useSuppliers } from '../context/SuppliersProvider'
->>>>>>> origin/feature/frontend-integration
 import { canManageBatches } from '../utils/batchPermissions'
 import {
   getMedicineAvailableStock,
@@ -51,10 +47,7 @@ export function MedicineDetailsPage() {
     recordStockMovement,
     updateInventorySettings,
   } = useInventory()
-<<<<<<< HEAD
-=======
   const { ensureLoaded: ensureSuppliersLoaded, getSupplierById } = useSuppliers()
->>>>>>> origin/feature/frontend-integration
   const { ensureLoaded: ensureCatalogueLoaded, getMedicineById: getCatalogueMedicine, categories } =
     useMedicineCatalogue()
 
@@ -68,12 +61,8 @@ export function MedicineDetailsPage() {
   useEffect(() => {
     ensureLoaded()
     ensureCatalogueLoaded()
-<<<<<<< HEAD
-  }, [ensureLoaded, ensureCatalogueLoaded])
-=======
     ensureSuppliersLoaded()
   }, [ensureLoaded, ensureCatalogueLoaded, ensureSuppliersLoaded])
->>>>>>> origin/feature/frontend-integration
 
   useEffect(() => {
     if (location.hash === '#batches') {
@@ -82,10 +71,7 @@ export function MedicineDetailsPage() {
   }, [location.hash, loadState.status])
 
   const medicine = getMedicineById(medicineId)
-<<<<<<< HEAD
-=======
   const preferredSupplier = medicine?.preferredSupplierId ? getSupplierById(medicine.preferredSupplierId) : null
->>>>>>> origin/feature/frontend-integration
   const catalogueMedicine = medicine ? getCatalogueMedicine(medicine.catalogueId) : null
   const catalogueView = catalogueMedicine
     ? medicineToInventoryCatalogueItem(catalogueMedicine, categories)
@@ -142,15 +128,9 @@ export function MedicineDetailsPage() {
     setPendingAdjustment(null)
   }
 
-<<<<<<< HEAD
-  const saveSettings = (values) => {
-    setSettingsError('')
-    const result = updateInventorySettings(medicine.id, values, user)
-=======
   const saveSettings = async (values) => {
     setSettingsError('')
     const result = await updateInventorySettings(medicine.id, values, user)
->>>>>>> origin/feature/frontend-integration
     if (!result.ok) {
       setSettingsError(result.error)
       return
@@ -251,9 +231,6 @@ export function MedicineDetailsPage() {
           </div>
           <div>
             <dt className="text-sm text-muted">Minimum stock threshold</dt>
-<<<<<<< HEAD
-            <dd className="font-medium text-ink">{formatNumber(medicine.lowStockThreshold)}</dd>
-=======
             <dd className="font-medium text-ink">{formatNumber(getEffectiveLowStockThreshold(medicine))}</dd>
           </div>
           <div>
@@ -261,19 +238,12 @@ export function MedicineDetailsPage() {
             <dd className="font-medium text-ink">
               {preferredSupplier?.name ?? (medicine.preferredSupplierId ? 'Supplier unavailable' : '—')}
             </dd>
->>>>>>> origin/feature/frontend-integration
           </div>
           <div className="sm:col-span-2">
             <dt className="text-sm text-muted">Internal notes</dt>
             <dd className="font-medium text-ink">{medicine.notes ?? '—'}</dd>
           </div>
         </dl>
-<<<<<<< HEAD
-        <p className="mt-3 text-xs text-muted">
-          Preferred supplier selection depends on supplier data (IM-6). Not configured in mock inventory.
-        </p>
-=======
->>>>>>> origin/feature/frontend-integration
       </Card>
 
       <Card title="Stock summary">

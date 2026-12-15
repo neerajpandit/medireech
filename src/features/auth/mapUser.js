@@ -11,12 +11,9 @@ export function mapAuthUser(user) {
     role: user.role,
     accountStatus: user.accountStatus,
     pharmacyName: null,
-<<<<<<< HEAD
-=======
     staffDesignation: user.staffDesignation ?? null,
     staffPermissions: user.staffPermissions ?? null,
     pharmacyId: user.pharmacyId ?? null,
->>>>>>> origin/feature/frontend-integration
   }
 }
 

@@ -1,8 +1,5 @@
 import { z } from 'zod'
-<<<<<<< HEAD
-=======
 import { GST_SUPPLY_TYPES } from './purchaseCalculations.js'
->>>>>>> origin/feature/frontend-integration
 
 function parseDate(value) {
   const date = new Date(value)
@@ -20,15 +17,11 @@ const nonNegativeInt = z.coerce.number().int('Enter a whole number').min(0, 'Can
 
 const price = z.coerce.number().min(0, 'Price cannot be negative')
 
-<<<<<<< HEAD
-function refineBatchDates(values, context, { requireFutureExpiry = false, allowPastExpiry = false } = {}) {
-=======
 function refineBatchDates(
   values,
   context,
   { requireFutureExpiry = false, allowPastExpiry = false, allowMissingManufacturing = false } = {},
 ) {
->>>>>>> origin/feature/frontend-integration
   const expiry = parseDate(values.expiryDate)
   const manufacturing = values.manufacturingDate ? parseDate(values.manufacturingDate) : null
   const received = values.receivedDate ? parseDate(values.receivedDate) : null
@@ -39,11 +32,7 @@ function refineBatchDates(
     return
   }
 
-<<<<<<< HEAD
-  if (!manufacturing) {
-=======
   if (!manufacturing && !allowMissingManufacturing) {
->>>>>>> origin/feature/frontend-integration
     context.addIssue({
       code: 'custom',
       path: ['manufacturingDate'],
@@ -52,11 +41,7 @@ function refineBatchDates(
     return
   }
 
-<<<<<<< HEAD
-  if (manufacturing > today) {
-=======
   if (manufacturing && manufacturing > today) {
->>>>>>> origin/feature/frontend-integration
     context.addIssue({
       code: 'custom',
       path: ['manufacturingDate'],
@@ -74,11 +59,7 @@ function refineBatchDates(
     }
   }
 
-<<<<<<< HEAD
-  if (manufacturing > expiry) {
-=======
   if (manufacturing && manufacturing > expiry) {
->>>>>>> origin/feature/frontend-integration
     context.addIssue({
       code: 'custom',
       path: ['manufacturingDate'],
@@ -118,8 +99,6 @@ const batchSharedFields = {
   taxRate: z.coerce.number().min(0).max(100).optional().or(z.literal('')),
 }
 
-<<<<<<< HEAD
-=======
 /** Manual add / purchase line entry (matches future invoice line review). */
 export const manualPurchaseLineSchema = z
   .object({
@@ -174,7 +153,6 @@ export const manualPurchaseLineSchema = z
     }
   })
 
->>>>>>> origin/feature/frontend-integration
 export const batchFieldsSchema = z
   .object({
     ...batchSharedFields,
@@ -235,8 +213,6 @@ export const lowStockThresholdSchema = z.object({
   lowStockThreshold: positiveInt,
 })
 
-<<<<<<< HEAD
-=======
 export const pharmacyLocalMedicineSchema = z
   .object({
     medicineName: z.string().trim().min(2, 'Medicine name is required').max(200),
@@ -260,19 +236,14 @@ export const pharmacyLocalMedicineSchema = z
     }
   })
 
->>>>>>> origin/feature/frontend-integration
 export const pharmacyInventorySettingsSchema = z.object({
   lowStockThreshold: nonNegativeInt,
   pharmacySku: z.string().trim().max(64, 'SKU is too long').optional().or(z.literal('')),
   notes: z.string().trim().max(500, 'Notes are too long').optional().or(z.literal('')),
-<<<<<<< HEAD
-  preferredSupplierId: z.string().trim().optional().or(z.literal('')),
-=======
   preferredSupplierId: z
     .string()
     .trim()
     .optional()
     .or(z.literal(''))
     .refine((value) => value === '' || /^[a-f0-9]{24}$/i.test(value), 'Select a valid supplier'),
->>>>>>> origin/feature/frontend-integration
 })
