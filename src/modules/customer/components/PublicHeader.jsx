@@ -43,7 +43,7 @@ export function PublicHeader() {
       >
         Skip to content
       </a>
-      <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2.5 sm:gap-3 sm:py-3 md:px-6">
+      <div className="mx-auto flex max-w-8xl items-center gap-2 px-4 py-2.5 sm:gap-3 sm:py-3 md:px-6">
         <Link to={customerRoutePaths.home} className="flex min-w-0 shrink-0 items-center gap-2">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white shadow-sm sm:h-10 sm:w-10">
             <svg viewBox="0 0 40 40" className="h-7 w-7" aria-hidden="true">
