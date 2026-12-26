@@ -254,7 +254,10 @@ export function mapMedicineFromApi(medicine) {
     brandName: medicine.brandName,
     manufacturer: medicine.manufacturer,
     composition: medicine.composition,
-    compositions: parseCompositions(medicine.composition),
+    compositions: medicine.compositions?.length
+      ? medicine.compositions
+      : parseCompositions(medicine.composition),
+    routeOfAdministration: medicine.routeOfAdministration ?? undefined,
     strength: medicine.strength,
     dosageForm: medicine.dosageForm,
     packSize: parsePackSize(medicine.packSize),
@@ -291,6 +294,14 @@ export function medicinePayloadToApi(payload) {
     brandName: payload.brandName || undefined,
     manufacturer: payload.manufacturer || undefined,
     composition: composition || undefined,
+    compositions: Array.isArray(payload.compositions)
+      ? payload.compositions.map(({ ingredientName, strength, unit }) => ({
+          ingredientName,
+          strength: Number(strength),
+          unit,
+        }))
+      : undefined,
+    routeOfAdministration: payload.routeOfAdministration || undefined,
     strength:
       payload.strength ||
       (payload.compositions?.[0]

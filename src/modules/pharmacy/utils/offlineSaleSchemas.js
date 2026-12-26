@@ -16,6 +16,7 @@ export const GENDER_OPTIONS = [
 export function defaultSaleLine() {
   return {
     inventoryId: '',
+    catalogueId: '',
     medicineName: '',
     quantity: '',
     unitPrice: '',

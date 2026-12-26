@@ -247,7 +247,7 @@ export function PharmacyStockMovementsPage() {
             onReset={resetFilters}
           />
         </div>
-        <div className="hidden md:block">
+        <div className="hidden md:block [&_table]:min-w-[1250px] [&_th]:whitespace-nowrap [&_td]:whitespace-nowrap [&_th]:px-3 [&_td]:px-3">
           <DataTable
             columns={columns}
             rows={pageRows}

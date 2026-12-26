@@ -98,11 +98,14 @@ export function OfflineSalePage() {
   )
 
   const handleInventorySelect = (index, row) => {
-    const pricing = getDefaultUnitPrice(batches, row.id)
-    const sellable = getInventorySellableQuantity(batches, row.id)
+    // Substitute results carry their own price and stock from the server, which also
+    // covers items outside the locally loaded inventory page.
+    const pricing = row.pricing ?? getDefaultUnitPrice(batches, row.id)
+    const sellable = row.sellable ?? getInventorySellableQuantity(batches, row.id)
     update(index, {
-      ...fields[index],
+      ...linesWatch[index],
       inventoryId: row.id,
+      catalogueId: row.catalogueId ?? '',
       medicineName: row.name,
       unitPrice: pricing.unitPrice || '',
       maxMrp: pricing.maxMrp || '',
@@ -226,6 +229,7 @@ export function OfflineSalePage() {
                         <SaleMedicineSearchCell
                           value={line.medicineName}
                           inventoryId={line.inventoryId}
+                          catalogueId={line.catalogueId}
                           medicines={medicines}
                           batches={batches}
                           onSelect={(row) => handleInventorySelect(index, row)}

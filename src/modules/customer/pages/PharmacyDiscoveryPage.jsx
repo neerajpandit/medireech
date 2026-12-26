@@ -10,6 +10,7 @@ import { EmptyState } from '../../../components/ui/EmptyState'
 import { Skeleton } from '../../../components/ui/Skeleton'
 import { LocationSelector } from '../components/LocationSelector'
 import { PageMeta } from '../components/PageMeta'
+import { MedicineAlternatives } from '../components/MedicineAlternatives'
 import { MedicineListChips } from '../components/cart/MedicineListChips'
 import { PrescriptionUploadPanel } from '../components/pharmacies/PrescriptionUploadPanel'
 import { PharmacyDiscoveryFilters } from '../components/pharmacies/PharmacyDiscoveryFilters'
@@ -39,7 +40,7 @@ export function PharmacyDiscoveryPage() {
   const requestSeq = useRef(0)
 
   useEffect(() => {
-    if (!singleMedicineId || cartItems.length > 0) {
+    if (!singleMedicineId) {
       setSingleMedicineLabel('')
       return undefined
     }
@@ -55,10 +56,9 @@ export function PharmacyDiscoveryPage() {
     return () => {
       cancelled = true
     }
-  }, [singleMedicineId, cartItems.length])
+  }, [singleMedicineId])
 
   const effectiveCart = useMemo(() => {
-    if (cartItems.length > 0) return cartItems
     if (singleMedicineId) {
       return [
         {
@@ -68,7 +68,7 @@ export function PharmacyDiscoveryPage() {
         },
       ]
     }
-    return []
+    return cartItems
   }, [cartItems, singleMedicineId, singleMedicineLabel])
 
   const setMode = (next) => {
@@ -234,6 +234,8 @@ export function PharmacyDiscoveryPage() {
                 pharmacyResults={pharmacyResults}
                 setRefreshKey={setRefreshKey}
                 cartSize={effectiveCart.length}
+                location={location}
+                radiusKm={radiusKm}
               />
             </div>
           </div>
@@ -304,6 +306,8 @@ function PharmacyResultsPanel({
   pharmacyResults,
   setRefreshKey,
   cartSize,
+  location,
+  radiusKm,
 }) {
   if (!hasCoordinates) {
     return (
@@ -389,6 +393,14 @@ function PharmacyResultsPanel({
           ))}
         </ul>
       )}
+      {(loadState.data?.perMedicine || [])
+        .filter((item) => !item.pharmacies.some((row) => row.isAvailable === true && Number(row.availableQuantity) > 0))
+        .map((item) => (
+          <div key={item.medicineId} className="mt-6 rounded-xl border border-line p-4">
+            <p className="font-medium text-ink">{item.medicineName}: no stock reported in this radius.</p>
+            <MedicineAlternatives medicineId={item.medicineId} location={location} radiusKm={radiusKm} />
+          </div>
+        ))}
     </section>
   )
 }

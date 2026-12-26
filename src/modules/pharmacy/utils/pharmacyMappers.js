@@ -132,6 +132,10 @@ export function flattenInventoryList(inventories = []) {
       brand: catalogue.brandName,
       composition: catalogue.composition || catalogue.genericName || '',
       strength: catalogue.strength,
+      compositions: catalogue.compositions ?? null,
+      routeOfAdministration: catalogue.routeOfAdministration ?? null,
+      // Do not use generic-name fallback as proof of identical composition.
+      verifiedComposition: catalogue.composition || null,
       dosageForm: catalogue.dosageForm,
       prescriptionCategory: catalogue.prescriptionType,
       lowStockThreshold: row.lowStockThreshold ?? null,

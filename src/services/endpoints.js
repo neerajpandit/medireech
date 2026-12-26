@@ -36,6 +36,8 @@ export const endpoints = {
     suggestion: (suggestionId) => `/pharmacies/medicine-suggestions/${suggestionId}`,
     inventory: '/inventory/my-pharmacy',
     inventoryLookupByCode: '/inventory/lookup-by-code',
+    medicineSubstitutes: (medicineId) => `/inventory/substitutes/${medicineId}`,
+    saleCatalogueSearch: '/inventory/catalogue-search',
     createInventory: '/inventory',
     extractPurchaseInvoice: '/inventory/purchase-invoices/extract',
     inventoryItem: (inventoryId) => `/inventory/${inventoryId}`,
