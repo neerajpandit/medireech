@@ -153,10 +153,11 @@ export function OfflineSalePage() {
         description="Bill walk-in customers, capture patient details, and deduct stock automatically (FEFO batches)."
         actions={
           <Button to={routePaths.pharmacy.saleHistory} variant="secondary">
-            <History className="h-4 w-4" aria-hidden />
-            Sale history
+            <History className="h-4 w-4 text-white" aria-hidden />
+            <p className="text-white">Sale history</p>
           </Button>
         }
+        className="mb-2"
       />
 
       {completedSale ? (
@@ -179,7 +180,7 @@ export function OfflineSalePage() {
           </div>
         </Card>
       ) : (
-        <form onSubmit={onSubmit} className="space-y-6">
+        <form onSubmit={onSubmit} className="space-y-6 mt-2">
           <Card className="p-4 md:p-6">
             <h2 className="text-base font-semibold text-ink">Patient details</h2>
             <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">

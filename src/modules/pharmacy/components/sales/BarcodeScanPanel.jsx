@@ -124,10 +124,10 @@ export function BarcodeScanPanel({ medicines, batches, onMatch, disabled }) {
           }}
         />
       </div>
-      <Button type="button" variant="secondary" disabled={disabled || resolving} onClick={() => resolveCode(code)}>
+      <Button type="button" variant="secondary" disabled={disabled || resolving} onClick={() => resolveCode(code)} className="mb-7 text-white">
         Add item
       </Button>
-      <Button type="button" variant="outline" disabled={disabled} onClick={() => setCameraOpen(true)}>
+      <Button type="button" variant="outline" disabled={disabled} onClick={() => setCameraOpen(true)} className="mb-7">
         <ScanBarcode className="h-4 w-4" aria-hidden />
         Camera
       </Button>
